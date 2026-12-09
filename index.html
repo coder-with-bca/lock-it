@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1017" />
+  <meta name="description" content="Lock It — Free forever mindful focus, short-form doomscroll blocker, strict lock modes, Pomodoro soundscapes, and screen-time insights." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Lock It" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+  <title>Lock It — Calm Deep Focus</title>
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Desktop Sidebar Navigation -->
+    <aside class="sidebar" aria-label="Primary Navigation">
+      <div class="brand">
+        <img src="./icons/icon.svg" alt="Lock It logo" class="brand-icon" />
+        <div>
+          <div class="brand-name">Lock It</div>
+          <div class="brand-tag">All Pro Features Free</div>
+        </div>
+      </div>
+
+      <nav class="nav-links" id="desktop-nav">
+        <button class="nav-btn active" data-tab="focus" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+          <span>Focus</span>
+        </button>
+        <button class="nav-btn" data-tab="blockers" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span>Blockers</span>
+        </button>
+        <button class="nav-btn" data-tab="schedules" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span>Schedules</span>
+        </button>
+        <button class="nav-btn" data-tab="insights" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <span>Insights</span>
+        </button>
+        <button class="nav-btn" data-tab="settings" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="strict-pill" id="sidebar-strict-pill">
+          <span class="dot"></span>
+          <span id="sidebar-strict-label">Strict Lock: Off</span>
+        </div>
+        <button id="install-pwa-sidebar" class="btn btn-soft btn-sm hidden" type="button">
+          Install App
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Viewport -->
+    <div class="main-wrap">
+      <!-- Top Mobile / Status Header -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <img src="./icons/icon.svg" alt="" class="topbar-logo" />
+          <div>
+            <h1 class="topbar-title" id="view-title">Focus Hub</h1>
+            <p class="topbar-subtitle" id="view-subtitle">Reclaim attention • 100% Free Forever</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <span class="badge badge-emerald" id="streak-badge">🔥 0d Streak</span>
+          <button class="btn btn-soft btn-sm hidden" id="install-pwa-top" type="button">Install</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- ==================== TAB 1: FOCUS ==================== -->
+        <section class="tab-view active" id="tab-focus" aria-labelledby="view-title">
+          <!-- Hero Stats Row -->
+          <div class="stats-grid">
+            <article class="card stat-card">
+              <div class="stat-label">Focus Score</div>
+              <div class="stat-value text-emerald" id="stat-focus-score">84</div>
+              <div class="stat-sub" id="stat-focus-rank">Sprout • Level 2</div>
+            </article>
+            <article class="card stat-card">
+              <div class="stat-label">Reclaimed Today</div>
+              <div class="stat-value text-indigo" id="stat-reclaimed">0m</div>
+              <div class="stat-sub">Saved from doomscroll</div>
+            </article>
+            <article class="card stat-card">
+              <div class="stat-label">Focused Today</div>
+              <div class="stat-value" id="stat-focused-today">0m</div>
+              <div class="stat-sub" id="stat-sessions-count">0 sessions done</div>
+            </article>
+            <article class="card stat-card">
+              <div class="stat-label">Resisted</div>
+              <div class="stat-value text-amber" id="stat-resisted">0</div>
+              <div class="stat-sub">Temptations blocked</div>
+            </article>
+          </div>
+
+          <div class="focus-layout">
+            <!-- Timer & Deep Work Card -->
+            <article class="card timer-card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Focus Timer</h2>
+                  <p class="card-desc">Pomodoro, Deep Work, and Flowmodoro modes</p>
+                </div>
+                <button class="btn btn-soft btn-sm" id="btn-immersive" type="button" title="Enter distraction-free fullscreen mode">
+                  Immersive Lock
+                </button>
+              </div>
+
+              <!-- Mode Segmented Switch -->
+              <div class="segmented" role="tablist" aria-label="Timer Mode">
+                <button class="seg-btn active" data-mode="pomodoro" type="button">Pomodoro</button>
+                <button class="seg-btn" data-mode="deep" type="button">Deep Work</button>
+                <button class="seg-btn" data-mode="flow" type="button">Flowmodoro</button>
+              </div>
+
+              <!-- Intention Input -->
+              <div class="intention-row">
+                <input type="text" id="focus-intention" class="input" maxlength="64" placeholder="What are you locking in on? (e.g., Ship feature, Study)" />
+              </div>
+
+              <!-- Circular SVG Ring Timer -->
+              <div class="timer-ring-wrap">
+                <svg class="timer-ring" viewBox="0 0 220 220" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#10b981" />
+                      <stop offset="100%" stop-color="#6366f1" />
+                    </linearGradient>
+                  </defs>
+                  <circle class="ring-track" cx="110" cy="110" r="96" />
+                  <circle class="ring-progress" id="timer-ring-progress" cx="110" cy="110" r="96" />
+                </svg>
+                <div class="timer-center">
+                  <span class="timer-phase" id="timer-phase-label">FOCUS</span>
+                  <div class="timer-digits" id="timer-display">25:00</div>
+                  <span class="timer-meta" id="timer-meta-label">25m focus • 5m break</span>
+                </div>
+              </div>
+
+              <!-- Duration Presets (hidden in Flow mode) -->
+              <div class="preset-row" id="timer-presets">
+                <button class="chip" data-mins="15" type="button">15m</button>
+                <button class="chip active" data-mins="25" type="button">25m</button>
+                <button class="chip" data-mins="45" type="button">45m</button>
+                <button class="chip" data-mins="60" type="button">60m</button>
+                <button class="chip" data-mins="90" type="button">90m</button>
+              </div>
+
+              <div class="timer-controls">
+                <button class="btn btn-primary btn-lg" id="btn-timer-toggle" type="button">Start Focus</button>
+                <button class="btn btn-ghost" id="btn-timer-reset" type="button">Reset</button>
+                <button class="btn btn-soft hidden" id="btn-timer-finish-flow" type="button">Log Flow</button>
+              </div>
+            </article>
+
+            <!-- Right Column: Quick Profiles + Ambient Soundscapes -->
+            <div class="stack-col">
+              <article class="card">
+                <div class="card-header">
+                  <div>
+                    <h2 class="card-title">1-Tap Focus Profiles</h2>
+                    <p class="card-desc">Activate tailored shield rules instantly</p>
+                  </div>
+                </div>
+                <div class="profile-grid" id="focus-profiles-grid"></div>
+              </article>
+
+              <article class="card">
+                <div class="card-header">
+                  <div>
+                    <h2 class="card-title">Offline Soundscapes</h2>
+                    <p class="card-desc">Synthesized live in-browser • Zero audio files needed</p>
+                  </div>
+                  <span class="badge badge-indigo" id="sound-status-badge">Off</span>
+                </div>
+                <div class="sound-grid" id="sound-grid">
+                  <button class="sound-btn" data-sound="rain" type="button">
+                    <span class="sound-emoji">🌧️</span>
+                    <span>Soft Rain</span>
+                  </button>
+                  <button class="sound-btn" data-sound="brown" type="button">
+                    <span class="sound-emoji">🌊</span>
+                    <span>Brown Noise</span>
+                  </button>
+                  <button class="sound-btn" data-sound="binaural" type="button">
+                    <span class="sound-emoji">🧠</span>
+                    <span>40Hz Focus</span>
+                  </button>
+                  <button class="sound-btn" data-sound="white" type="button">
+                    <span class="sound-emoji">🍃</span>
+                    <span>Air Breeze</span>
+                  </button>
+                </div>
+                <div class="volume-row">
+                  <label for="sound-volume" class="muted-sm">Volume</label>
+                  <input id="sound-volume" type="range" min="0" max="100" value="45" />
+                  <span id="sound-volume-val" class="muted-sm">45%</span>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 2: BLOCKERS ==================== -->
+        <section class="tab-view" id="tab-blockers" aria-labelledby="view-title">
+          <div class="banner-card">
+            <div>
+              <strong>Browser & Home Screen Guard</strong>
+              <p class="muted-sm">Test Mindful Pause, Strict Lock challenges, and Shorts/Reels traps directly below — or install the 1-click Browser Shield Bookmarklet to intercept distracting websites across tabs.</p>
+            </div>
+            <div class="banner-actions">
+              <button class="btn btn-primary btn-sm" id="btn-test-mindful" type="button">Test Mindful Pause</button>
+              <button class="btn btn-soft btn-sm" id="btn-bookmarklet-modal" type="button">Browser Bookmarklet</button>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <!-- Short-Form Doomscroll Blocker -->
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Short-Form Doomscroll Blocker</h2>
+                  <p class="card-desc">Block infinite vertical feeds while keeping search & DMs usable</p>
+                </div>
+              </div>
+              <div class="toggle-list" id="shortform-list"></div>
+            </article>
+
+            <!-- Strict Lock Mode -->
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Strict Lock Mode</h2>
+                  <p class="card-desc">Zero-loophole friction before weakening rules or unlocking</p>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="toggle-strict-mode" />
+                  <span class="slider"></span>
+                </label>
+              </div>
+
+              <div class="strict-tiers" id="strict-tiers">
+                <label class="tier-option">
+                  <input type="radio" name="strictTier" value="cooldown" />
+                  <div>
+                    <div class="tier-title">Tier 1 • Cooldown Delay (30s)</div>
+                    <div class="muted-sm">Wait out a mandatory calm countdown before unlocking.</div>
+                  </div>
+                </label>
+                <label class="tier-option">
+                  <input type="radio" name="strictTier" value="pin" />
+                  <div>
+                    <div class="tier-title">Tier 2 • Accountability PIN</div>
+                    <div class="muted-sm">Require your 4-digit Lock It PIN to change shields.</div>
+                  </div>
+                </label>
+                <label class="tier-option">
+                  <input type="radio" name="strictTier" value="challenge" />
+                  <div>
+                    <div class="tier-title">Tier 3 • Math + Intention Pledge</div>
+                    <div class="muted-sm">Solve mental math & type a pledge to defeat impulse unlocks.</div>
+                  </div>
+                </label>
+              </div>
+
+              <div class="pin-setup-row" id="pin-setup-row">
+                <label for="strict-pin-input" class="muted-sm">4-Digit Accountability PIN</label>
+                <div class="inline-form">
+                  <input type="password" id="strict-pin-input" class="input input-sm" maxlength="4" inputmode="numeric" pattern="[0-9]*" placeholder="1234" />
+                  <button class="btn btn-soft btn-sm" id="btn-save-pin" type="button">Save PIN</button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="two-col">
+            <!-- Daily App & Website Limits -->
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Daily App & Site Limits</h2>
+                  <p class="card-desc">Track usage caps & auto-lock once daily minutes run out</p>
+                </div>
+                <button class="btn btn-primary btn-sm" id="btn-open-add-limit" type="button">+ Add Limit</button>
+              </div>
+              <div class="limits-list" id="limits-list"></div>
+            </article>
+
+            <!-- Mindful Pause & Emergency Whitelist -->
+            <div class="stack-col">
+              <article class="card">
+                <div class="card-header">
+                  <div>
+                    <h2 class="card-title">Mindful Pause ("Breathe First")</h2>
+                    <p class="card-desc">Ask your intention + 5s breathing gate before opening apps</p>
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox" id="toggle-mindful-pause" />
+                    <span class="slider"></span>
+                  </label>
+                </div>
+                <div class="field-row">
+                  <label for="mindful-seconds" class="muted-sm">Pause Duration</label>
+                  <select id="mindful-seconds" class="input input-sm">
+                    <option value="5">5 seconds (Quick)</option>
+                    <option value="10">10 seconds (Calm)</option>
+                    <option value="15">15 seconds (Deep)</option>
+                  </select>
+                </div>
+              </article>
+
+              <article class="card">
+                <div class="card-header">
+                  <div>
+                    <h2 class="card-title">Emergency Whitelist</h2>
+                    <p class="card-desc">Always allowed even during Strict Monk Mode</p>
+                  </div>
+                </div>
+                <div class="whitelist-chips" id="whitelist-chips"></div>
+                <div class="inline-form mt-12">
+                  <input type="text" id="whitelist-input" class="input input-sm" placeholder="Add safe tool or domain (e.g. docs.google.com)" />
+                  <button class="btn btn-soft btn-sm" id="btn-add-whitelist" type="button">Add</button>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 3: SCHEDULES ==================== -->
+        <section class="tab-view" id="tab-schedules" aria-labelledby="view-title">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Smart Schedules & Bedtime Shield</h2>
+                <p class="card-desc">Automatically engage focus blockers during work, study, or sleep windows</p>
+              </div>
+              <button class="btn btn-primary btn-sm" id="btn-open-add-schedule" type="button">+ New Schedule</button>
+            </div>
+            <div class="schedules-grid" id="schedules-grid"></div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 4: INSIGHTS ==================== -->
+        <section class="tab-view" id="tab-insights" aria-labelledby="view-title">
+          <div class="two-col">
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">7-Day Focus vs. Reclaimed Time</h2>
+                  <p class="card-desc">Minutes spent locked in vs. minutes saved from distraction</p>
+                </div>
+                <div class="legend-inline">
+                  <span class="leg"><i class="dot-emerald"></i> Focus</span>
+                  <span class="leg"><i class="dot-indigo"></i> Reclaimed</span>
+                </div>
+              </div>
+              <div class="chart-wrap">
+                <canvas id="weekly-chart" width="640" height="260" aria-label="Weekly focus and reclaimed time bar chart"></canvas>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Focus Garden & Milestones</h2>
+                  <p class="card-desc">Your local accountability rank grows with every focus block</p>
+                </div>
+              </div>
+              <div class="garden-card" id="garden-card"></div>
+            </article>
+          </div>
+
+          <div class="two-col">
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Dopamine & Trigger Breakdown</h2>
+                  <p class="card-desc">Where temptations were intercepted most</p>
+                </div>
+              </div>
+              <div id="triggers-breakdown" class="breakdown-list"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Recent Focus Log</h2>
+                  <p class="card-desc">Completed sessions and resisted distractions</p>
+                </div>
+              </div>
+              <div id="recent-log" class="log-list"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 5: SETTINGS ==================== -->
+        <section class="tab-view" id="tab-settings" aria-labelledby="view-title">
+          <div class="two-col">
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Install Lock It as an App (PWA)</h2>
+                  <p class="card-desc">Works offline on Android, iOS, Windows, macOS, and Linux</p>
+                </div>
+                <span class="badge badge-emerald" id="sw-status-badge">Checking SW...</span>
+              </div>
+              <div class="pwa-install-box">
+                <button class="btn btn-primary" id="btn-install-pwa-settings" type="button">Install Lock It to Home Screen</button>
+                <p class="muted-sm mt-8" id="install-hint-text">
+                  On Chrome/Edge: click Install in the address bar or button above. On iPhone Safari: tap Share → "Add to Home Screen". On Android Chrome: tap Menu (⋮) → "Install app".
+                </p>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Notifications & Break Nudges</h2>
+                  <p class="card-desc">Get notified when Pomodoro blocks finish or bedtime starts</p>
+                </div>
+              </div>
+              <div class="settings-actions">
+                <button class="btn btn-soft" id="btn-enable-notifications" type="button">Enable Browser Notifications</button>
+                <button class="btn btn-ghost" id="btn-test-notification" type="button">Send Test Nudge</button>
+              </div>
+              <p class="muted-sm mt-8" id="notif-status-text">Notification status: checking...</p>
+            </article>
+          </div>
+
+          <div class="two-col">
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Backup & Restore (JSON)</h2>
+                  <p class="card-desc">100% private local storage • Zero cloud accounts or tracking</p>
+                </div>
+              </div>
+              <div class="settings-actions">
+                <button class="btn btn-primary" id="btn-export-json" type="button">Export Backup JSON</button>
+                <label class="btn btn-soft file-btn">
+                  Import Backup JSON
+                  <input type="file" id="input-import-json" accept="application/json" hidden />
+                </label>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Reset & Demo Data</h2>
+                  <p class="card-desc">Clear logs or restore clean starter defaults</p>
+                </div>
+              </div>
+              <div class="settings-actions">
+                <button class="btn btn-danger-soft" id="btn-reset-data" type="button">Reset App Data</button>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="bottom-nav" id="mobile-nav" aria-label="Mobile Navigation">
+    <button class="bnav-btn active" data-tab="focus" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+      <span>Focus</span>
+    </button>
+    <button class="bnav-btn" data-tab="blockers" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <span>Blockers</span>
+    </button>
+    <button class="bnav-btn" data-tab="schedules" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <span>Schedules</span>
+    </button>
+    <button class="bnav-btn" data-tab="insights" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      <span>Insights</span>
+    </button>
+    <button class="bnav-btn" data-tab="settings" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <span>Settings</span>
+    </button>
+  </nav>
+
+  <!-- ==================== MODALS & OVERLAYS ==================== -->
+  <!-- Mindful Pause Breathing Gate Modal -->
+  <div class="modal-backdrop hidden" id="mindful-modal" role="dialog" aria-modal="true" aria-labelledby="mindful-title">
+    <div class="modal-card modal-center">
+      <span class="badge badge-emerald" id="mindful-target-badge">App Intercepted</span>
+      <h2 id="mindful-title" class="mt-12">Breathe Before You Scroll</h2>
+      <p class="muted-sm">Pause and check your intention before opening <strong id="mindful-app-name">YouTube Shorts</strong>.</p>
+      <div class="breath-ring" id="breath-ring">
+        <div class="breath-inner">
+          <span id="breath-cue">Inhale...</span>
+          <strong id="breath-countdown">5</strong>
+        </div>
+      </div>
+      <input type="text" id="mindful-intention-input" class="input" placeholder="Optional: Why are you opening this right now?" />
+      <div class="modal-actions-col">
+        <button class="btn btn-primary" id="btn-mindful-resist" type="button">Close &amp; Reclaim 10m (+15 XP)</button>
+        <button class="btn btn-ghost" id="btn-mindful-proceed" type="button" disabled>Wait 5s to unlock 5m pass</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Strict Lock Gate Modal -->
+  <div class="modal-backdrop hidden" id="strict-modal" role="dialog" aria-modal="true" aria-labelledby="strict-modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="strict-modal-title">Strict Lock Active</h2>
+        <button class="icon-close" id="btn-strict-cancel" type="button" aria-label="Cancel">&times;</button>
+      </div>
+      <p class="muted-sm" id="strict-modal-desc">Complete your selected friction challenge to modify protected settings.</p>
+      <div id="strict-challenge-body" class="mt-12"></div>
+      <p class="error-text hidden" id="strict-error-msg"></p>
+      <div class="modal-actions mt-16">
+        <button class="btn btn-ghost" id="btn-strict-stay-locked" type="button">Stay Locked In</button>
+        <button class="btn btn-primary" id="btn-strict-verify" type="button">Verify Unlock</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Daily Limit Modal -->
+  <div class="modal-backdrop hidden" id="limit-modal" role="dialog" aria-modal="true" aria-labelledby="limit-modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="limit-modal-title">Add App or Site Limit</h2>
+        <button class="icon-close" data-close-modal="limit-modal" type="button" aria-label="Close">&times;</button>
+      </div>
+      <form id="limit-form" class="form-stack">
+        <label class="field-label">
+          App or Website Name
+          <input type="text" id="limit-name" class="input" required placeholder="e.g., Reddit, X / Twitter, Netflix" />
+        </label>
+        <label class="field-label">
+          Domain / Package Hint
+          <input type="text" id="limit-domain" class="input" placeholder="e.g., reddit.com" />
+        </label>
+        <label class="field-label">
+          Daily Limit (minutes)
+          <input type="number" id="limit-minutes" class="input" min="5" max="240" value="20" required />
+        </label>
+        <div class="modal-actions">
+          <button class="btn btn-ghost" data-close-modal="limit-modal" type="button">Cancel</button>
+          <button class="btn btn-primary" type="submit">Save Limit</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Schedule Modal -->
+  <div class="modal-backdrop hidden" id="schedule-modal" role="dialog" aria-modal="true" aria-labelledby="schedule-modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="schedule-modal-title">Create Focus Schedule</h2>
+        <button class="icon-close" data-close-modal="schedule-modal" type="button" aria-label="Close">&times;</button>
+      </div>
+      <form id="schedule-form" class="form-stack">
+        <label class="field-label">
+          Schedule Name
+          <input type="text" id="sched-name" class="input" required placeholder="e.g., Deep Study Block" />
+        </label>
+        <div class="two-col-tight">
+          <label class="field-label">
+            Start Time
+            <input type="time" id="sched-start" class="input" value="09:00" required />
+          </label>
+          <label class="field-label">
+            End Time
+            <input type="time" id="sched-end" class="input" value="12:00" required />
+          </label>
+        </div>
+        <div class="field-label">
+          Active Days
+          <div class="day-picker" id="sched-days-picker">
+            <button type="button" class="day-chip active" data-day="1">M</button>
+            <button type="button" class="day-chip active" data-day="2">T</button>
+            <button type="button" class="day-chip active" data-day="3">W</button>
+            <button type="button" class="day-chip active" data-day="4">T</button>
+            <button type="button" class="day-chip active" data-day="5">F</button>
+            <button type="button" class="day-chip" data-day="6">S</button>
+            <button type="button" class="day-chip" data-day="0">S</button>
+          </div>
+        </div>
+        <label class="check-row">
+          <input type="checkbox" id="sched-strict" checked />
+          <span>Enforce Strict Lock during this schedule</span>
+        </label>
+        <div class="modal-actions">
+          <button class="btn btn-ghost" data-close-modal="schedule-modal" type="button">Cancel</button>
+          <button class="btn btn-primary" type="submit">Save Schedule</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Browser Bookmarklet Modal -->
+  <div class="modal-backdrop hidden" id="bookmarklet-modal" role="dialog" aria-modal="true" aria-labelledby="bm-modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="bm-modal-title">Lock It Browser Shield</h2>
+        <button class="icon-close" data-close-modal="bookmarklet-modal" type="button" aria-label="Close">&times;</button>
+      </div>
+      <p class="muted-sm">
+        Drag the shield button below to your desktop bookmarks bar (or copy the script) to block Shorts, Reels, and distracting feeds on any open browser tab:
+      </p>
+      <div class="bm-box">
+        <a id="bookmarklet-link" class="btn btn-primary" href="#">🛡️ Lock It Shield</a>
+        <button id="btn-copy-bookmarklet" class="btn btn-soft btn-sm" type="button">Copy Script</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Immersive Focus Fullscreen Overlay -->
+  <div class="immersive-overlay hidden" id="immersive-overlay">
+    <div class="immersive-content">
+      <span class="badge badge-emerald">IMMERSIVE LOCK ACTIVE</span>
+      <h2 id="immersive-intention" class="immersive-title">Deep Focus Session</h2>
+      <div class="immersive-clock" id="immersive-clock">25:00</div>
+      <p class="muted-sm" id="immersive-sound-label">Ambient Sound: Off</p>
+      <div class="immersive-actions">
+        <button class="btn btn-primary btn-lg" id="btn-immersive-toggle" type="button">Pause</button>
+        <button class="btn btn-ghost" id="btn-immersive-exit" type="button">Exit Immersive</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script src="./js/state.js"></script>
+  <script src="./js/audio.js"></script>
+  <script src="./js/charts.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
